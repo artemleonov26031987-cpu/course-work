@@ -22,8 +22,6 @@ def load_tasks():
                 text,status=line.split(";", 1)
                 tasks.append({"text": text, "status":status})
     return tasks
-tasks=load_tasks()
-print("To-Do List") 
 
 
 def get_menu_choice():
@@ -43,7 +41,7 @@ def get_menu_choice():
         return num
 
 
-def add_task():
+def add_task(tasks):
     while True:
         add=input("Введите новую задачу(0 для выхода в меню): ").strip()
         if ";" in add:
@@ -66,7 +64,7 @@ def add_task():
         return tasks
 
 
-def show_task():
+def show_task(tasks):
     if len(tasks)==0:
         print("Список задач пуст")
     else:
@@ -78,7 +76,7 @@ def show_task():
     return
 
 
-def show_by_status():
+def show_by_status(tasks):
     print("---Выберете статус задачи---")
     while True:
         chisl=input("1-выполена/2-не выполнена/0-для выхода").strip()
@@ -111,7 +109,6 @@ def show_by_status():
                 print("Ничего не найдено")
         if chislo==0:
             break
-            return
 
 
 def complete(tasks):
@@ -131,7 +128,7 @@ def complete(tasks):
     print(f"Выполнена:{task['text']}")
 
 
-def ask_num():
+def ask_num(tasks):
     while True:
         text=input("Введите номер (0-для отмены): ")
         if text=="":
@@ -141,6 +138,7 @@ def ask_num():
             num=int(text)
         except ValueError:
             print("Только числа")
+            continue
         if num==0:
             return None
         if not 1<=num<=len(tasks):

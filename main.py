@@ -1,4 +1,5 @@
-from function import get_menu_choice, add_task, save_task, show_by_status, complete, delete_task, rename, show_task
+from function import get_menu_choice, add_task, save_task, show_by_status, complete, delete_task, rename, show_task, load_tasks
+tasks=load_tasks()
 while True:
     choice=get_menu_choice()
     if choice==1:

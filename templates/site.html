@@ -1,0 +1,47 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="shortcut icon" href="static/html_icon.ico" type="image/x-icon">
+    </head>
+    <body>
+        <header>
+            <h1>To-do list</h1>
+        </header>
+        <main>
+            <h2>   МЕНЮ   </h2>
+            <article>
+                <form action="/add" method="post">
+                    <input type="text" name="task_text" required>
+                    <button type="submit">Добавить задачу</button>
+                </form>
+                <a href="/"> Все задачи </a>
+                <a href="/?status=выполнена"> Выполненные</a>
+                <a href="/?status=не%20выполнена"> Невыполненные</a>
+                <ol>
+                    {% for task in tasks %}
+                        <li>{{task.task}} - {{task.status}}
+                            <form action="/delete/{{task.id}}" method="post">
+                                <button type="submit"> Удалить </button>
+                            </form>
+                            {% if task.status=='не выполнена' %}
+                                <form action="/complete/{{task.id}}" method="post">
+                                    <button type="submit"> Выполнить </button>
+                                </form>
+                                {% endif %}
+                            <a href="/edit/{{task.id}}"> Редактировать </a>
+                        </li>
+                    {% endfor %}  
+                </ol>
+                <img src="{{ url_for('static', filename='porshe911.jpg') }}">
+            </article>
+        </main>
+        <footer>
+        </footer>
+        <side>
+            <article></article>
+        </side>
+    </body>
+    </html>
