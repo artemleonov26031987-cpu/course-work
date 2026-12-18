@@ -1,7 +1,15 @@
-from flask import Flask,render_template, request,redirect
+from flask import Flask,render_template,request,redirect
 from database import init_db,get_all_task,add_task,delete_task,complete_task,get_id_task, edit_task
 app=Flask(__name__)
 init_db()
+
+def validation(text):
+    if not text:
+        return False
+    elif len(text)>100:
+        return False
+    else:
+        return True
 @app.route('/')
 def index():
     status=request.args.get('status')
@@ -10,9 +18,12 @@ def index():
 
 @app.route('/add', methods=['POST'])
 def add():
-    task=request.form['task_text']
-    add_task(task)
-    return redirect('/')
+    task=request.form['task_text'].strip()
+    if validation(task) is True:
+        add_task(task)
+        return redirect('/')
+    else:
+        return "Неверное поле ввода", 400
 
 @app.route('/delete/<int:task_id>', methods=['POST'])
 def delete(task_id):
@@ -30,10 +41,13 @@ def edit(task_id):
     if task is None:
         return "Задача не найдена", 404
     if request.method=="POST":
-        new_text=request.form['task_text']
-        edit_task(new_text,task_id)
-        return redirect('/')
+        new_text=request.form['task_text'].strip()
+        if validation(new_text) is True:
+            edit_task(new_text,task_id)
+            return redirect('/')
+        return "Неверное поле ввода", 400
     return render_template('edit.html', task=task)
+    
 if __name__=="__main__":
     app.run(debug=True)
 
