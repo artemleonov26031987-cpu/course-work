@@ -3,17 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Редактирование задачи</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}"
+    <title>Редактирование задачи — The Daily Archive</title>
+    <link rel="icon" href="{{ url_for('static', filename='html_icon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    <header>
-        <h1> Редактор задач </h1>
+<body class="edit-page">
+    <header lang="en">
+        <div class="magazine-info">
+            <span>NEW YORK</span><span>EST. 1994</span><span>VOL. 1</span>
+        </div>
+        <h1>The Daily Archive</h1>
+        <p class="magazine-subtitle">PERSONAL AGENDA, LEONOV EDITION</p>
     </header>
-    <form action="/edit/{{task[0]}}" method="post">  
-        <input type="text" name="task_text" value="{{task[1]}}" required>
-        <button type="submit"> Сохранить </button>
-        <a href="/">Назад</a>
-    </form>
+    <main>
+        <form action="{{ url_for('edit', task_id=task[0]) }}" method="post">
+            <label for="task-text">Редактирование задачи</label>
+            <input id="task-text" type="text" name="task_text" value="{{ task[1] }}" maxlength="100" required>
+            <div class="edit-actions">
+                <a href="{{ url_for('index') }}">← К списку</a>
+                <button class="save_task" type="submit">Сохранить</button>
+            </div>
+        </form>
+    </main>
+    <footer lang="en"><span>THE DAILY ARCHIVE</span><span>LEONOV EDITION</span></footer>
 </body>
 </html>

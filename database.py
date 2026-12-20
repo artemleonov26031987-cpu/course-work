@@ -70,4 +70,3 @@ def get_id_task(task_id):
     row=cursor.fetchone()
     connection.close()
     return row
-    

@@ -8,8 +8,7 @@ def save_task(tasks):
             for task in tasks:
                 file.write(task["text"]+";"+ task["status"]+"\n")
     except OSError:
-        print("Не удалось сохранить файл")
-      
+        print("Не удалось сохранить файл")    
 
 def load_tasks():
     if not os.path.exists(TASKS):

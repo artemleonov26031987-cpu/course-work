@@ -1,4 +1,6 @@
-from flask import Flask,render_template,request,redirect
+import random
+from pathlib import Path
+from flask import Flask, render_template, request, redirect, make_response
 from database import init_db,get_all_task,add_task,delete_task,complete_task,get_id_task, edit_task
 app=Flask(__name__)
 init_db()
@@ -10,11 +12,33 @@ def validation(text):
         return False
     else:
         return True
+
+
+def get_images():
+    folder = Path(app.static_folder) / 'images'
+    if not folder.is_dir():
+        return []
+    return [file.name for file in folder.iterdir()
+            if file.is_file() and file.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'}]
+
+
 @app.route('/')
 def index():
     status=request.args.get('status')
     tasks=get_all_task(status)
-    return render_template('site.html',tasks=tasks, status=status)
+    images = get_images()
+    previous = request.cookies.get('gallery', '').split('|')
+    available = [name for name in images if name not in previous]
+    count = min(random.randint(7, 9), len(images))
+    photos = random.sample(available, min(count, len(available)))
+    if len(photos) < count:
+        remaining = [name for name in images if name not in photos]
+        photos.extend(random.sample(remaining, count - len(photos)))
+
+    response = make_response(render_template('site.html', tasks=tasks, status=status, photos=photos))
+    response.set_cookie('gallery', '|'.join(photos), samesite='Lax', httponly=True)
+    response.vary.add('Cookie')
+    return response
 
 @app.route('/add', methods=['POST'])
 def add():
@@ -50,4 +74,3 @@ def edit(task_id):
     
 if __name__=="__main__":
     app.run(debug=True)
-
