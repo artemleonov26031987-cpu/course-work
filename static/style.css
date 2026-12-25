@@ -94,7 +94,18 @@ li{
 .delete_task{
     background-color: var(--cherry);
 }
-.append_task{
+.add-form input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    background: linear-gradient(var(--cherry) 0 0) center / 100% 3px no-repeat,
+                linear-gradient(var(--cherry) 0 0) center / 3px 100% no-repeat;
+    transform: rotate(45deg);
+}
+.append_task,
+.add-form[role="search"] a {
+    text-decoration: none;
     background-color: transparent;
     color: var(--cherry);
     font-family: Georgia, serif;
@@ -154,6 +165,11 @@ img{
     font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    color:var(--coffee)
+}
+.task-deadline{
+    font-family: Georgia,serif;
+    font-size: 14px;
     color:var(--coffee)
 }
 .task-number{

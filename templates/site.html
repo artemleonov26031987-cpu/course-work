@@ -21,15 +21,24 @@
         <main>
             <article>
                 <form class='add-form' action="/add" method="post">
-                    <input type="text" name="task_text"
-                    placeholder="Новая задача…" aria-label="Новая задача" maxlength="100" autocomplete="off" required>
-                    <button class='append_task' type="submit">Добавить +</button>
-                </form>
-                    <nav class="filters"> 
-                        <a class="filter_button {% if status is none %}active{% endif %}" href="/"> Все задачи </a>
-                        <a class="filter_button {% if status == 'выполнена' %}active{% endif %}" href="/?status=выполнена"> Выполненные</a>
-                        <a class="filter_button {% if status == 'не выполнена' %}active{% endif %}" href="/?status=не%20выполнена"> Невыполненные</a>
-                    </nav>
+                                    <input type="text" name="task_text"
+                                    placeholder="Новая задача…" aria-label="Новая задача" maxlength="100" autocomplete="off" required>
+                                    <input type="date" name="deadline" aria-label="Дедлайн">
+                                    <button class='append_task' type="submit">Добавить +</button>
+                                </form>
+                                <form class="add-form" action="/" method="get" role="search">
+                                    {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+                                    <input type="search" name="q" value="{{ q }}" placeholder="Поиск по задачам…" aria-label="Поиск по задачам">
+                                    <input type="date" name="deadline" value="{{ deadline or '' }}" aria-label="Фильтр по дедлайну">
+                                    <button class="append_task" type="submit">Найти</button>
+                                    {% if q or deadline %}<a href="{{ url_for('index', status=status) }}">Сбросить</a>{% endif %}
+                                </form>
+                                <nav class="filters">
+                                    <a class="filter_button {% if status is none %}active{% endif %}" href="{{ url_for('index', q=q or none, deadline=deadline or none) }}"> Все задачи </a>
+                                    <a class="filter_button {% if status == 'выполнена' %}active{% endif %}" href="{{ url_for('index', status='выполнена', q=q or none, deadline=deadline or none) }}"> Выполненные</a>
+                                    <a class="filter_button {% if status == 'не выполнена' %}active{% endif %}" href="{{ url_for('index', status='не выполнена', q=q or none, deadline=deadline or none) }}"> Невыполненные</a>
+                                </nav>
+                {% if q and not tasks %}<p>Ничего не найдено.</p>{% endif %}
                 <div class="magazine">
                     <ol>
                         {% for task in tasks %}
@@ -37,7 +46,8 @@
                             <div class="task-header">
                                 <span class="task-number">{{"%d"|format(loop.index)}}</span>
                                 <span class="task-title">{{task.task}}</span>
-                                <span class="task-status">{{task.status}}</span>
+                                                                {% if task.deadline %}<span class="task-deadline">Дедлайн: {{task.deadline}}</span>{% endif %}
+                                                                <span class="task-status">{{task.status}}</span>
                             </div>
                             <div class="container">
                                 <form action="/delete/{{task.id}}" method="post">

@@ -18,7 +18,9 @@
     <main>
         <form action="{{ url_for('edit', task_id=task[0]) }}" method="post">
             <label for="task-text">Редактирование задачи</label>
-            <input id="task-text" type="text" name="task_text" value="{{ task[1] }}" maxlength="100" required>
+                        <input id="task-text" type="text" name="task_text" value="{{ task[1] }}" maxlength="100" required>
+                        <label for="task-deadline">Дедлайн (необязательно)</label>
+                        <input id="task-deadline" type="date" name="deadline" value="{{ task[3] or '' }}">
             <div class="edit-actions">
                 <a href="{{ url_for('index') }}">← К списку</a>
                 <button class="save_task" type="submit">Сохранить</button>
